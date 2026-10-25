@@ -8,26 +8,30 @@ namespace Core
     {
         int _slotsFilled = 0;
         private ItemsEnum[] _itemsList = new ItemsEnum[10];
-        
+
         public void AddItem(ItemsEnum item)
         {
-            if (_slotsFilled - 1 < _itemsList.Length)
+            if (_slotsFilled < _itemsList.Length)
             {
                 _itemsList[_slotsFilled] = item;
+                _slotsFilled++;
             }
         }
 
-        public void RemoveItem(int index)
+        public bool RemoveItem(int index)
         {
-            if (_itemsList[index] != ItemsEnum.None)
-            {
-                for (int i = index + 1; i < _itemsList.Length; i++)
-                {
-                    _itemsList[i - 1] = _itemsList[i];
-                }
+            if (index < 0 || index >= _slotsFilled)
+                return false;
 
-                _slotsFilled--;
+            for (int i = index; i < _slotsFilled - 1; i++)
+            {
+                _itemsList[i] = _itemsList[i + 1];
             }
+
+            _slotsFilled--;
+            _itemsList[_slotsFilled] = ItemsEnum.None;
+
+            return true;
         }
 
         public ItemsEnum ReadItem(int index) => _itemsList[index];

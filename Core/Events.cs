@@ -37,4 +37,12 @@ namespace Core
                 """;
         }
     }
+
+    public class EnemyEncounters
+    {
+        Player _player;
+        Enemy[] _enemies;
+
+
+    }
 }

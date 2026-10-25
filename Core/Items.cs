@@ -7,8 +7,8 @@ namespace Core
 {
     public class Items
     {
-        public string _name;
-        public string _description;
+        public required string _name;
+        public required string _description;
     }
 
     public class HealingPotion: Items
