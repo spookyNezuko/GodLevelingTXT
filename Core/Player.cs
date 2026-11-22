@@ -43,7 +43,5 @@
         }
 
         public bool CheckDead() => _HealthPoints <= 0; 
-
-        
     }
 }
