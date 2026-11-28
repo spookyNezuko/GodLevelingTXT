@@ -37,7 +37,7 @@
 
         public void TakeDamage(int damage)
         {
-            _HealthPoints -= _HealthPoints;
+            _HealthPoints -= damage;
             if (_HealthPoints < 0) _HealthPoints = 0;
             bool isDead = CheckDead();
         }

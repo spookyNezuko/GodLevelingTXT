@@ -7,32 +7,19 @@ namespace Core
         internal static void Render()
         {
             Console.WriteLine(WalkScreen.walkScreenText);
-
             getDirection();
         }
 
 
         static byte getDirection()
-        {
-            if (byte.TryParse(Console.ReadLine(), out byte choice))
+        { 
+            while (true)
             {
-                if (choice >= 1 && choice <= 3)
+                if (byte.TryParse(Console.ReadLine(), out byte choice))
                 {
-                    return choice;
-                }
-                else
-                {
-                    return getDirection();
+                    if (choice >= 1 && choice <= 3) return choice;
                 }
             }
-            else
-            {
-                return getDirection();
-            }
-
-            
-
-            
         }
     }
 
