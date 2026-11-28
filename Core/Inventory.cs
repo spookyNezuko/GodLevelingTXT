@@ -9,13 +9,14 @@ namespace Core
         int _slotsFilled = 0;
         private ItemsEnum[] _itemsList = new ItemsEnum[10];
 
-        public void AddItem(ItemsEnum item)
+        public bool AddItem(ItemsEnum item)
         {
-            if (_slotsFilled < _itemsList.Length)
-            {
-                _itemsList[_slotsFilled] = item;
-                _slotsFilled++;
-            }
+            if (_slotsFilled >= _itemsList.Length) return false;
+            
+            _itemsList[_slotsFilled] = item;
+            _slotsFilled++;
+            
+            return true;
         }
 
         public bool RemoveItem(int index)

@@ -20,12 +20,14 @@ namespace Core
                 chosenItem = ItemsEnum.SwordWooden;
             }
 
-            player._inventory.AddItem(chosenItem);
+            if (player._inventory.AddItem(chosenItem) == true) 
+                RenderSuccessful(chosenItem);
 
-            Render(chosenItem);
+            else RenderUnsuccessful(chosenItem);
+            
         }
 
-        internal static void Render(ItemsEnum item)
+        internal static void RenderSuccessful(ItemsEnum item)
         {
             string TreasureMessage = $"""
                 __________________________________
@@ -35,8 +37,24 @@ namespace Core
                     you found: {item}
                 __________________________________
                 """;
+
+            Console.WriteLine(TreasureMessage);
+        }
+
+        internal static void RenderUnsuccessful(ItemsEnum item)
+        {
+            string treasureMessage = $"""
+                ----------------------------------
+                    you found a treasure!
+
+                    you found: {item}
+
+                    your inventory is full,
+                    you leave the item behind.
+                ----------------------------------
+                """;
+
+            Console.WriteLine(treasureMessage);
         }
     }
-
-    
 }

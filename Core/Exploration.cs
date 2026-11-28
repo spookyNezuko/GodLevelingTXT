@@ -19,7 +19,7 @@ namespace Core
                 Console.WriteLine(explorationScreen());
 
                 Explore(player, RandomEventPicker.Pick());
-
+                
                 
             }
         }
