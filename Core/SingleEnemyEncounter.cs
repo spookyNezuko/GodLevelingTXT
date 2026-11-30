@@ -33,7 +33,7 @@ namespace Core
                     break;
                 }
 
-                
+                CombatSystem cs = new CombatSystem(_enemy, _player);
             }
         }
         

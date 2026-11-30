@@ -25,6 +25,8 @@ namespace Core
                 _player = player;
             }      
         } */
+
+        public bool CheckDead() => _HP <= 0;
     }
 
     public class SmallGoblin : Enemy
